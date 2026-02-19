@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+
+<div class="stats">
+    <div class="card">
+        <h3>Balance</h3>
+        <p>₹{{ balance }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Income</h3>
+        <p>₹{{ income }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Expense</h3>
+        <p>₹{{ expense }}</p>
+    </div>
+</div>
+
+
+<table border="1">
+<tr>
+    <th>Type</th>
+    <th>Category</th>
+    <th>Amount</th>
+    <th>Actions</th>
+</tr>
+
+{% for t in transactions %}
+<tr>
+    <td>{{ t.type }}</td>
+    <td>{{ t.category }}</td>
+    <td>₹{{ t.amount }}</td>
+    <td>
+        <a href="/edit/{{ t.id }}" class="action-btn edit-btn">Edit</a>
+<a href="/delete/{{ t.id }}" class="action-btn delete-btn"
+   onclick="return confirm('Delete this transaction?')">Delete</a>
+</td>
+</tr>
+{% endfor %}
+</table>
+
+
+{% endblock %}
